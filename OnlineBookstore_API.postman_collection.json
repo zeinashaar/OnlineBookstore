@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "Online Bookstore API",
+    "description": "Postman collection for Books and Categories REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://localhost:7166" },
+    { "key": "bookId", "value": "1" },
+    { "key": "categoryId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Get Books",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/books?page=1&pageSize=10&sortBy=title&sortDirection=asc"
+          }
+        },
+        {
+          "name": "Get Book By Id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/books/{{bookId}}" }
+        },
+        {
+          "name": "Create Book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Clean Code Basics\",\n  \"author\": \"Robert Martin\",\n  \"isbn\": \"978-1234567890\",\n  \"price\": 30,\n  \"stockQuantity\": 7,\n  \"publishedYear\": 2026,\n  \"description\": \"Practical programming book\",\n  \"coverImageUrl\": \"https://placehold.co/420x560?text=Clean+Code\",\n  \"categoryId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Update Book",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Clean Code Basics - Updated\",\n  \"author\": \"Robert Martin\",\n  \"isbn\": \"978-1234567890\",\n  \"price\": 35,\n  \"stockQuantity\": 8,\n  \"publishedYear\": 2026,\n  \"description\": \"Updated description\",\n  \"coverImageUrl\": \"https://placehold.co/420x560?text=Clean+Code\",\n  \"categoryId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/books/{{bookId}}"
+          }
+        },
+        {
+          "name": "Delete Book",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/books/{{bookId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" }
+        },
+        {
+          "name": "Get Category By Id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/categories/{{categoryId}}" }
+        },
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Programming\",\n  \"description\": \"Programming and software engineering books\"\n}" },
+            "url": "{{baseUrl}}/api/categories"
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Programming Updated\",\n  \"description\": \"Updated category description\"\n}" },
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/categories/{{categoryId}}" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-card p-5 rounded-4 shadow-sm mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <span class="badge bg-warning text-dark mb-3">University ASP.NET Core Project</span>
+            <h1 class="display-5 fw-bold">Online Bookstore</h1>
+            <p class="lead mt-3">
+                A complete MVC bookstore project with Register, Login, Logout, EF Core database, CRUD operations, roles, and Web API.
+            </p>
+            <div class="d-flex gap-2 mt-4">
+                <a asp-controller="Books" asp-action="Index" class="btn btn-warning btn-lg">Browse Books</a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">Create Account</a>
+            </div>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="feature-box">
+                <h5 class="fw-bold">Project Requirements</h5>
+                <ul class="mb-0">
+                    <li>MVC: Models, Controllers, Views</li>
+                    <li>EF Core Code First Database</li>
+                    <li>Authentication with Cookies</li>
+                    <li>Admin/User Roles</li>
+                    <li>REST API returning JSON</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">MVC Structure</h5>
+                <p class="card-text">Controllers receive requests, Models represent data, and Razor Views display pages.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">Book Management</h5>
+                <p class="card-text">Admin can create, read, update, and delete books using protected CRUD pages.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title">Web API</h5>
+                <p class="card-text">API endpoints expose books as JSON and can be tested using Postman.</p>
+            </div>
+        </div>
+    </div>
+</div>

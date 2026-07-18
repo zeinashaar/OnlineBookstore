@@ -1,0 +1,59 @@
+:root {
+    --book-dark: #1f2937;
+    --book-gold: #f4c542;
+    --book-light: #f8fafc;
+}
+
+body {
+    background: #f4f6f9;
+}
+
+.bg-book {
+    background: linear-gradient(135deg, #111827, #374151);
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #111827, #1f2937 60%, #374151);
+    color: white;
+}
+
+.feature-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.book-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.12) !important;
+}
+
+.book-cover {
+    height: 280px;
+    object-fit: cover;
+    background: #e5e7eb;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 .35rem 1rem rgba(0,0,0,.07);
+    border-left: 5px solid var(--book-gold);
+}
+
+.stat-card span {
+    display: block;
+    color: #6b7280;
+    font-size: .9rem;
+}
+
+.stat-card strong {
+    font-size: 1.8rem;
+    color: var(--book-dark);
+}

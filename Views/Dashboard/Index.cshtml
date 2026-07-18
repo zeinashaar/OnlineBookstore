@@ -1,0 +1,54 @@
+@model IEnumerable<Book>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1 class="h3 fw-bold mb-3">Admin Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="stat-card"><span>Total Books</span><strong>@ViewBag.TotalBooks</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Categories</span><strong>@ViewBag.TotalCategories</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Users</span><strong>@ViewBag.TotalUsers</strong></div></div>
+    <div class="col-md-3"><div class="stat-card"><span>Average Price</span><strong>$@Math.Round((decimal)ViewBag.AveragePrice, 2)</strong></div></div>
+</div>
+
+@if (ViewBag.HasLowStock == true)
+{
+    <div class="alert alert-warning">Some books have low stock quantity.</div>
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <strong>Latest Books</strong>
+        <a asp-controller="Books" asp-action="Create" class="btn btn-warning btn-sm">Add Book</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in Model)
+                {
+                    <tr>
+                        <td>@book.Title</td>
+                        <td>@book.Author</td>
+                        <td>@book.Category?.Name</td>
+                        <td>$@book.Price</td>
+                        <td>@book.StockQuantity</td>
+                        <td class="text-end">
+                            <a asp-controller="Books" asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-dark">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

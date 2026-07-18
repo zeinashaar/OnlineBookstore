@@ -1,0 +1,37 @@
+@model Book
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <img src="@(string.IsNullOrWhiteSpace(Model.CoverImageUrl) ? "/images/books/default-book.svg" : Model.CoverImageUrl)" class="img-fluid rounded-4 shadow-sm" alt="@Model.Title" onerror="this.onerror=null;this.src='/images/books/default-book.svg';" />
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <span class="badge bg-secondary mb-2">@Model.Category?.Name</span>
+                <h1 class="h3 fw-bold">@Model.Title</h1>
+                <p class="text-muted">By @Model.Author</p>
+                <dl class="row">
+                    <dt class="col-sm-3">ISBN</dt>
+                    <dd class="col-sm-9">@(Model.Isbn ?? "Not available")</dd>
+                    <dt class="col-sm-3">Price</dt>
+                    <dd class="col-sm-9">$@Model.Price</dd>
+                    <dt class="col-sm-3">Stock</dt>
+                    <dd class="col-sm-9">@Model.StockQuantity</dd>
+                    <dt class="col-sm-3">Published</dt>
+                    <dd class="col-sm-9">@Model.PublishedYear</dd>
+                </dl>
+                <p>@Model.Description</p>
+                <div class="d-flex gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
